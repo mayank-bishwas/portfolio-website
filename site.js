@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     latestWorkLink.className = 'mobile-latest-work';
     latestWorkLink.innerHTML = `
       <span class="mobile-latest-prefix">Latest Work (Nov '26):</span>
-      <span class="mobile-latest-name">iSellOnline.in</span>
+      <span class="mobile-latest-name">3D Card by iSellOnline</span>
       <span class="mobile-external-arrow">&#8594;</span>
     `;
   }
@@ -491,7 +491,7 @@ function initUniversalDeepLinks() {
   });
 
   // 4. Vibe Coding project cards and featured projects
-  document.querySelectorAll('.vibe-card, .shahi-project').forEach((card) => {
+  document.querySelectorAll('.vibe-card, .shahi-project, .isellonline-card').forEach((card) => {
     const titleEl = card.querySelector('.vibe-card-title');
     if (!titleEl) return;
     const title = titleEl.textContent.trim();
@@ -622,6 +622,62 @@ document.querySelectorAll('[data-shahi-carousel]').forEach((carousel) => {
   });
 
   const viewport = carousel.querySelector('.shahi-carousel-frame');
+  let touchStartX = null;
+  let suppressClick = false;
+  viewport?.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch') {
+      touchStartX = event.clientX;
+      suppressClick = false;
+    }
+  });
+  viewport?.addEventListener('pointerup', (event) => {
+    if (touchStartX === null) return;
+    const swipeDistance = event.clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(swipeDistance) < 40) return;
+    suppressClick = true;
+    event.preventDefault();
+    showImage(currentIndex + (swipeDistance < 0 ? 1 : -1));
+  });
+  viewport?.addEventListener('pointercancel', () => { touchStartX = null; });
+  viewport?.addEventListener('click', (event) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+});
+
+// iSellOnline 3D Card carousel — independent navigation state.
+document.querySelectorAll('.isellonline-carousel[data-isellonline-carousel]').forEach((carousel) => {
+  const imageNames = (carousel.dataset.images || '').split('|').filter(Boolean);
+  const image = carousel.querySelector('.isellonline-carousel-image');
+  const link = carousel.querySelector('.isellonline-carousel-link');
+  const position = carousel.querySelector('.isellonline-carousel-position');
+  const title = carousel.dataset.title || 'Project';
+  if (!image || !position || imageNames.length === 0) return;
+
+  let currentIndex = 0;
+  const showImage = (index) => {
+    currentIndex = (index + imageNames.length) % imageNames.length;
+    image.classList.add('is-changing');
+    window.setTimeout(() => image.classList.remove('is-changing'), 180);
+    image.src = `images/vibe-coding/${imageNames[currentIndex]}`;
+    image.alt = `${title} screenshot ${currentIndex + 1} of ${imageNames.length}`;
+    position.textContent = `${currentIndex + 1}/${imageNames.length}`;
+    if (link) {
+      link.href = currentIndex === 0 ? 'https://isellonline.in/' : 'https://isellonline.in/studio';
+    }
+  };
+
+  carousel.querySelector('[data-carousel-previous]')?.addEventListener('click', () => {
+    showImage(currentIndex - 1);
+  });
+  carousel.querySelector('[data-carousel-next]')?.addEventListener('click', () => {
+    showImage(currentIndex + 1);
+  });
+
+  const viewport = carousel.querySelector('.isellonline-carousel-frame');
   let touchStartX = null;
   let suppressClick = false;
   viewport?.addEventListener('pointerdown', (event) => {

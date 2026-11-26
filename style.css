@@ -762,6 +762,32 @@ img.page-marker { width: auto; height: 110px; border-radius: 0; object-fit: cont
 .shahi-project-desc a:hover { color: #6fae9d; text-decoration: underline; text-underline-offset: 2px; }
 .shahi-project-divider { grid-column: 1 / -1; width: 100%; height: 0; border: 0; border-top: 1px solid rgba(69, 69, 69, 0.16); margin: 0; }
 
+/* — iSellOnline 3D Card: two-column featured entry (carousel left, copy right) — */
+.isellonline-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; min-width: 0; }
+.isellonline-carousel { min-width: 0; }
+.isellonline-carousel-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #D7CCCC; border-radius: 4px; background: #EFEDEA; }
+.isellonline-carousel-image { display: block; width: 100%; height: 100%; object-fit: contain; transition: opacity 180ms ease; }
+.isellonline-carousel-image.is-changing { opacity: 0.45; }
+.isellonline-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+.isellonline-carousel-button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid #D7CCCC; border-radius: 50%; background: transparent; color: #454545; cursor: pointer; transition: color 180ms ease, border-color 180ms ease, background 180ms ease; }
+.isellonline-carousel-button:hover { color: #6fae9d; border-color: #6fae9d; background: rgba(111, 174, 157, 0.08); }
+.isellonline-carousel-button:focus-visible { outline: 2px solid #6fae9d; outline-offset: 3px; }
+.isellonline-carousel-button svg { width: 18px; height: 18px; }
+.isellonline-carousel-position { min-width: 3ch; text-align: center; font-family: 'Inria Sans', sans-serif; font-size: 14px; color: #6b6666; }
+.isellonline-copy { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: start; min-width: 0; }
+.isellonline-project-title { display: block; grid-column: 1; margin: 0; }
+.isellonline-project-title::after { display: none; }
+.isellonline-project-title a { color: inherit; text-decoration: none; }
+.isellonline-project-title:hover { text-decoration: none; }
+.isellonline-project-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.isellonline-title-arrow { font-size: 0.65em; font-weight: 500; color: #8c8383; }
+.isellonline-copy > .deep-link-btn { grid-column: 2; justify-self: start; align-self: start; margin-top: 2px; }
+.isellonline-project-desc { grid-column: 1 / -1; margin: 0 0 0; font-family: 'Inria Sans', sans-serif; font-size: 20px; line-height: 1.3125; color: #454545; }
+.isellonline-project-desc + .isellonline-project-desc { margin-top: 14px; }
+.isellonline-project-desc a { color: #6fae9d; text-decoration-color: rgba(111, 174, 157, 0.55); text-underline-offset: 2px; }
+.isellonline-project-desc a:hover { color: #6fae9d; text-decoration: underline; text-underline-offset: 2px; }
+.isellonline-project-divider { grid-column: 1 / -1; width: 100%; height: 0; border: 0; border-top: 1px solid rgba(69, 69, 69, 0.16); margin: 0; }
+
 /* — About page: two-column "roles I've held" list, and taste-gallery grids (Books, Cinema,
    People, Media, Other Interests, Latest) — a row of thumbnails with one shared caption. — */
 .role-columns { display: flex; gap: 40px; margin: 14px 0; }
@@ -1379,8 +1405,27 @@ img.page-marker { width: auto; height: 110px; border-radius: 0; object-fit: cont
   }
   .content-page .shahi-project-copy { margin-top: 20px; }
   .content-page .shahi-project-title { font-size: 20px !important; }
-  .content-page .shahi-project-desc { font-size: 16.5px !important; line-height: 1.45 !important; }
+  .content-page .shahi-project-desc { font-size: 20px !important; line-height: 1.3125 !important; }
   .content-page .shahi-project-divider { width: 50%; margin: 0 auto; border-top-color: rgba(69, 69, 69, 0.14); }
+  .content-page .isellonline-card {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .content-page .isellonline-carousel {
+    flex: 1 1 auto;
+  }
+  .content-page .isellonline-copy {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .content-page .isellonline-card { grid-template-columns: minmax(0, 1fr) !important; }
+  .content-page .isellonline-copy { grid-template-columns: minmax(0, 1fr) !important; }
+  .content-page .isellonline-copy > .deep-link-btn { grid-column: 1; }
+  .content-page .isellonline-project-title { grid-column: 1; }
+  .content-page .isellonline-project-desc { grid-column: 1; }
   /* 50% centered subtle divider between Vibe Coding cards */
   .content-page .vibe-card:not(:last-child)::after {
     content: "";
@@ -1949,6 +1994,8 @@ img.page-marker { width: auto; height: 110px; border-radius: 0; object-fit: cont
   .page-title:focus-within .deep-link-btn,
   .snc-hero-row:hover .deep-link-btn,
   .snc-coming-soon:hover .deep-link-btn,
+  .isellonline-card:hover .deep-link-btn,
+  .isellonline-card:focus-within .deep-link-btn,
   .deep-link-target:hover > .deep-link-btn,
   .deep-link-target:focus-within > .deep-link-btn,
   .deep-link-btn:focus-visible {

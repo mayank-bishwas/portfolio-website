@@ -703,3 +703,109 @@ document.querySelectorAll('.isellonline-carousel[data-isellonline-carousel]').fo
     event.stopPropagation();
   }, true);
 });
+
+// ==========================================================================
+// QR Code Modal
+// ==========================================================================
+function openQrModal(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  
+  // Create modal if it doesn't exist
+  let modal = document.getElementById('qr-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'qr-modal';
+    modal.className = 'qr-modal-root';
+    modal.innerHTML = `
+      <div class="dialog-backdrop"></div>
+      <div class="dialog">
+        <button class="dialog-close" aria-label="Close QR modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="dialog-qr">
+          <img src="images/qr-code.svg" alt="QR Code" style="max-width: 100%; height: auto; width: 200px; object-fit: contain;">
+        </div>
+        <div class="dialog-url-row">
+          <span>mayankbishwas.com</span>
+          <button class="copy-btn" aria-label="Copy QR code link" style="background: none; border: none; cursor: pointer; padding: 0; line-height: 1;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    
+    // Attach event listeners
+    modal.querySelector('.dialog-close').addEventListener('click', closeQrModal);
+    modal.querySelector('.copy-btn').addEventListener('click', copyQrUrl);
+  }
+
+  // Show modal
+  modal.classList.add('is-active');
+  modal.querySelector('.dialog-backdrop').classList.add('is-active');
+  modal.querySelector('.dialog').classList.add('is-active');
+  document.body.classList.add('drawer-open');
+  document.documentElement.classList.add('drawer-open');
+}
+
+function closeQrModal() {
+  const modal = document.getElementById('qr-modal');
+  if (modal) {
+    modal.classList.remove('is-active');
+    modal.querySelector('.dialog-backdrop').classList.remove('is-active');
+    modal.querySelector('.dialog').classList.remove('is-active');
+    document.body.classList.remove('drawer-open');
+    document.documentElement.classList.remove('drawer-open');
+  }
+}
+
+function copyQrUrl() {
+  const url = 'https://mayankbishwas.com/';
+  navigator.clipboard.writeText(url).then(() => {
+    const copyBtn = document.querySelector('#qr-modal .copy-btn');
+    if (copyBtn) {
+      copyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      copyBtn.setAttribute('aria-label', 'QR code copied');
+      setTimeout(() => {
+        copyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+        copyBtn.setAttribute('aria-label', 'Copy QR code link');
+      }, 3000);
+    }
+  }).catch(err => {
+    alert('Failed to copy QR code link: ' + err.message);
+  });
+}
+
+function downloadQrCode() {
+  const link = document.createElement('a');
+  link.href = 'images/qr-code.svg';
+  link.download = 'qr-code.svg';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+// Add event listeners
+document.addEventListener('click', (event) => {
+  if (event.target.closest('.dialog-backdrop.is-active')) {
+    closeQrModal();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeQrModal();
+  }
+});
+
+// Initialize QR modal functionality
+document.addEventListener('DOMContentLoaded', () => {
+  const qrIcons = document.querySelectorAll('.footer-icon[aria-label="QR Code"]');
+  qrIcons.forEach(icon => {
+    icon.addEventListener('click', (event) => openQrModal(event));
+  });
+});
